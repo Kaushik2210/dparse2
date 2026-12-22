@@ -186,3 +186,17 @@ def test_pipfile_lock_with_invalid_json():
 }"""
     dep_file = parse(content, file_name="Pipfile.lock")
     assert not dep_file.dependencies
+
+
+def test_setup_cfg_reads_install_setup_and_tests_requires():
+    content = (
+        "[options]\n"
+        "install_requires =\n"
+        "    foo>=1\n"
+        "setup_requires =\n"
+        "    wheel\n"
+        "tests_require =\n"
+        "    pytest>=6\n"
+    )
+    dep_file = parse(content, file_name="setup.cfg")
+    assert [dep.name for dep in dep_file.dependencies] == ["foo", "wheel", "pytest"]

@@ -224,7 +224,7 @@ class SetupCfgParser(Parser):
         parser.read_file(StringIO(self.obj.content))
         for section in parser.values():
             if section.name == "options":
-                options = "install_requires", "setup_requires", "test_require"
+                options = "install_requires", "setup_requires", "tests_require"
                 for name in options:
                     content = section.get(name)
                     if not content:
